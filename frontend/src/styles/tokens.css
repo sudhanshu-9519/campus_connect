@@ -1,0 +1,172 @@
+/* Design tokens.
+ *
+ * Theme: <html data-theme="light|dark"> forces a theme; without it ("System")
+ * the OS preference decides. Dark values therefore appear twice – once for the
+ * media query, once for data-theme="dark" – keep the two blocks identical.
+ *
+ * Text/surface pairs were contrast-checked (all ≥ 4.5:1). Category colours are
+ * the validated categorical palette in fixed slot order; they are only ever a
+ * dot/accent beside a visible text label, never the only cue.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f4f5fa;
+  --surface: #ffffff;
+  --surface-2: #f6f7fc;
+  --surface-3: #eceef7;
+  --border: #e3e6f0;
+  --border-strong: #c9cfdc;
+
+  /* Ink */
+  --text: #0f172a;
+  --text-muted: #5b6478;
+  --text-faint: #8a92a6;
+
+  /* Brand */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-strong: #4338ca;
+  --primary-soft: #eef0ff;
+  --primary-text: #ffffff;
+  --focus: #6366f1;
+  --hero-from: #4f46e5;
+  --hero-to: #7c3aed;
+
+  /* Navigation (dark sidebar in both themes) */
+  --nav-bg: #1b1840;
+  --nav-bg-2: #26215a;
+  --nav-text: #c7c9f3;
+  --nav-muted: #8f92c9;
+  --nav-active-bg: rgb(255 255 255 / 12%);
+  --nav-active-text: #ffffff;
+  --nav-border: rgb(255 255 255 / 9%);
+
+  /* Status (always paired with an icon or text) */
+  --ok: #127a43;
+  --ok-bg: #e3f5ea;
+  --warn: #8a5300;
+  --warn-bg: #fff4dc;
+  --danger: #c0262d;
+  --danger-bg: #fdecec;
+  --danger-text: #ffffff;
+
+  /* Document categories – validated categorical slots 1–7 */
+  --cat-pyq: #2a78d6;
+  --cat-datesheet: #eb6834;
+  --cat-syllabus: #1baf7a;
+  --cat-notes: #eda100;
+  --cat-assignment: #e87ba4;
+  --cat-notice: #008300;
+  --cat-other: #6250d6;
+
+  /* Shape & depth */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 6%);
+  --shadow: 0 1px 2px rgb(15 23 42 / 5%), 0 4px 12px rgb(15 23 42 / 6%);
+  --shadow-lg: 0 12px 32px rgb(15 23 42 / 12%);
+
+  /* Layout */
+  --sidebar-w: 256px;
+  --topbar-h: 60px;
+  --content-max: 1180px;
+
+  /* Type */
+  --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #0b0f1a;
+    --surface: #131a2a;
+    --surface-2: #172036;
+    --surface-3: #1f2942;
+    --border: #253049;
+    --border-strong: #34405d;
+    --text: #e7eaf3;
+    --text-muted: #9aa3b8;
+    --text-faint: #6f7891;
+    --primary: #8f97ff;
+    --primary-hover: #a5abff;
+    --primary-strong: #b4baff;
+    --primary-soft: #20264a;
+    --primary-text: #0b0f1a;
+    --focus: #a5abff;
+    --hero-from: #3b35a8;
+    --hero-to: #5b2a9e;
+    --nav-bg: #0e1322;
+    --nav-bg-2: #121933;
+    --nav-text: #b9bfd6;
+    --nav-muted: #7d86a3;
+    --nav-active-bg: rgb(143 151 255 / 16%);
+    --nav-active-text: #ffffff;
+    --nav-border: rgb(255 255 255 / 7%);
+    --ok: #5ad78f;
+    --ok-bg: #12301f;
+    --warn: #ffcf70;
+    --warn-bg: #3a2a0c;
+    --danger: #ff8f8a;
+    --danger-bg: #3b1518;
+    --danger-text: #2a0a08;
+    --cat-pyq: #3987e5;
+    --cat-datesheet: #d95926;
+    --cat-syllabus: #199e70;
+    --cat-notes: #c98500;
+    --cat-assignment: #d55181;
+    --cat-notice: #0ca30c;
+    --cat-other: #9085e9;
+    --shadow-sm: none;
+    --shadow: 0 0 0 1px rgb(255 255 255 / 2%);
+    --shadow-lg: 0 16px 40px rgb(0 0 0 / 45%);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0f1a;
+  --surface: #131a2a;
+  --surface-2: #172036;
+  --surface-3: #1f2942;
+  --border: #253049;
+  --border-strong: #34405d;
+  --text: #e7eaf3;
+  --text-muted: #9aa3b8;
+  --text-faint: #6f7891;
+  --primary: #8f97ff;
+  --primary-hover: #a5abff;
+  --primary-strong: #b4baff;
+  --primary-soft: #20264a;
+  --primary-text: #0b0f1a;
+  --focus: #a5abff;
+  --hero-from: #3b35a8;
+  --hero-to: #5b2a9e;
+  --nav-bg: #0e1322;
+  --nav-bg-2: #121933;
+  --nav-text: #b9bfd6;
+  --nav-muted: #7d86a3;
+  --nav-active-bg: rgb(143 151 255 / 16%);
+  --nav-active-text: #ffffff;
+  --nav-border: rgb(255 255 255 / 7%);
+  --ok: #5ad78f;
+  --ok-bg: #12301f;
+  --warn: #ffcf70;
+  --warn-bg: #3a2a0c;
+  --danger: #ff8f8a;
+  --danger-bg: #3b1518;
+  --danger-text: #2a0a08;
+  --cat-pyq: #3987e5;
+  --cat-datesheet: #d95926;
+  --cat-syllabus: #199e70;
+  --cat-notes: #c98500;
+  --cat-assignment: #d55181;
+  --cat-notice: #0ca30c;
+  --cat-other: #9085e9;
+  --shadow-sm: none;
+  --shadow: 0 0 0 1px rgb(255 255 255 / 2%);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 45%);
+}

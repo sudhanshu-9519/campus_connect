@@ -1,0 +1,63 @@
+# Example production setup: nginx serves the built frontend and proxies /api
+# to the FastAPI backend (uvicorn) on the same origin, over HTTPS.
+#
+#   cd frontend && npm ci && npm run build      -> static files in frontend/dist
+#   backend env:  CC_ENVIRONMENT=production  CC_COOKIE_SECURE=true
+#                 CC_CORS_ORIGINS=https://campus.example.edu  CC_DATABASE_URL=...  CC_UPLOAD_DIR=/srv/campus/uploads
+#   uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+#
+# Replace campus.example.edu and the certificate paths with your own.
+
+server {
+    listen 80;
+    server_name campus.example.edu;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name campus.example.edu;
+
+    ssl_certificate     /etc/letsencrypt/live/campus.example.edu/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/campus.example.edu/privkey.pem;
+
+    # Keep in step with CC_MAX_UPLOAD_MB (20 MB) plus room for form fields.
+    client_max_body_size 21m;
+
+    root /srv/campus/frontend/dist;
+    index index.html;
+
+    # Security headers for the web app. The hash allows the small inline script
+    # in index.html that applies the saved theme before first paint; if you edit
+    # that script, update the hash (frontend test "CSP hash" checks it).
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-tt42YR57cow5ul0ulNr20vmBkQxY22NoDO5Va6ZNdgE='; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Frame-Options "DENY" always;
+
+    # Hashed build assets can be cached forever.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    # API: forwarded to FastAPI, which adds its own security headers.
+    location /api/ {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # Single-page app: unknown paths load index.html (never cached, so new deploys show up).
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri /index.html;
+    }
+
+    # Never serve the upload folder directly; downloads go through the API's checks.
+}
